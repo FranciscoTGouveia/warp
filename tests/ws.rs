@@ -91,7 +91,7 @@ async fn wsclient_sink_and_stream() {
         .expect("handshake");
 
     let message = warp::ws::Message::text("hello");
-    SinkExt::send(&mut client, message.clone()).await.unwrap();
+    SinkExt::send(&mut client, message).await.unwrap();
     let received_message = client.next().await.unwrap().unwrap();
     assert_eq!(message, received_message);
 }

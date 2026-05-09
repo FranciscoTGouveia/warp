@@ -11,7 +11,7 @@ async fn path() {
 
     let foo = warp::path("foo");
     let bar = warp::path(String::from("bar"));
-    let foo_bar = foo.and(bar.clone());
+    let foo_bar = foo.and(bar);
 
     // /foo
     let foo_req = || warp::test::request().path("/foo");
